@@ -76,6 +76,29 @@ header {
 	background-image: none;
 }
 
+/* Header navigation links */
+.header-nav {
+	display: flex;
+	justify-content: flex-end;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.header-nav a {
+	color: #e9f6ff;
+	text-decoration: none;
+	font-weight: 700;
+	letter-spacing: 0.4px;
+	border-bottom: 2px solid transparent;
+	padding-bottom: 2px;
+	transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.header-nav a:hover {
+	color: var(--intel-glow);
+	border-color: var(--intel-glow);
+}
+
 header div {
 	max-width: 900px;
 	margin: 0 auto;
@@ -95,7 +118,7 @@ header p {
 }
 
 /* Timeline section layout */
-section {
+body > section {
 	/* Fit three smaller cards and gaps in one row */
 	max-width: 900px;
 	width: 100%;
@@ -117,7 +140,7 @@ section {
 }
 
 /* Individual timeline cards */
-section div {
+body > section div {
 	background: var(--card-bg);
 	border: 2px solid var(--card-border);
 	border-radius: 12px;
@@ -138,7 +161,7 @@ section div {
 	background-size: 16px 16px;
 }
 
-section div:hover {
+body > section div:hover {
 	transform: translateY(-6px);
 	box-shadow: 0 0 26px rgba(155, 215, 255, 0.55);
 
@@ -148,7 +171,7 @@ section div:hover {
 		linear-gradient(180deg, rgba(11, 27, 43, 0.6) 1px, transparent 1px);
 }
 
-section h2 {
+body > section h2 {
 	/* Make the year text feel more cursive */
 	font-family: "Brush Script MT", "Lucida Handwriting", "Segoe Script", cursive;
 	font-size: 1.6rem;
@@ -156,7 +179,7 @@ section h2 {
 	margin-bottom: 4px;
 }
 
-section h3 {
+body > section h3 {
 	font-size: 1.05rem;
 	color: #e9f6ff;
 	margin-bottom: 12px;
@@ -195,12 +218,12 @@ section h3 {
 }
 
 /* Show the image when the card is hovered */
-section div:hover .card-image .card-photo {
+body > section div:hover .card-image .card-photo {
 	opacity: 1;
 }
 
 /* Description is hidden until hover */
-section p {
+body > section p {
 	font-size: 0.95rem;
 	color: #cfe9ff;
 	max-height: 0;
@@ -211,7 +234,7 @@ section p {
 }
 
 /* On hover, show description */
-section div:hover p {
+body > section div:hover p {
 	max-height: 120px;
 	opacity: 1;
 	transform: translateY(0);
@@ -225,18 +248,141 @@ body > p {
 	margin: 20px 0 40px;
 }
 
+/* New three-column section styling */
+.info-columns {
+	text-align: center;
+	margin-top: 20px;
+	color: #e9f6ff;
+}
+
+.info-columns .row {
+	justify-content: center;
+}
+
+.info-columns-inner {
+	background: var(--intel-blue);
+	padding: 20px;
+	border-radius: 12px;
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+/* Section headers used for the columns and newsletter */
+.section-header {
+	max-width: 700px;
+	margin: 0 auto 20px;
+	text-align: center;
+}
+
+.section-header p {
+	color: #2b4a6b;
+}
+
+.info-columns .section-header p {
+	color: #c0dcf2;
+	font-style: italic;
+}
+
+/* Simple card look for the three columns */
+.info-card {
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	padding: 8px 12px;
+	box-shadow: none;
+}
+
+.info-columns .info-card h3 {
+	margin-bottom: 8px;
+}
+
+.info-columns .info-card p {
+	margin-top: 6px;
+}
+
+/* Simple separators between focus items */
+.info-columns .col-md-4 {
+	border-inline-end: 1px solid rgba(233, 246, 255, 0.4);
+	padding-inline-end: 12px;
+}
+
+.info-columns .col-md-4:last-child {
+	border-inline-end: none;
+	padding-inline-end: 0;
+}
+
+/* Separators for stacked layout on small screens */
+.info-columns .col-12 {
+	border-bottom: 1px solid rgba(233, 246, 255, 0.4);
+	padding-bottom: 12px;
+}
+
+.info-columns .col-12:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+/* Newsletter section spacing */
+.newsletter-section {
+	text-align: start;
+}
+
+/* Smaller, italic optional note */
+.optional-note {
+	font-size: 0.85rem;
+	font-style: italic;
+}
+
+/* Interactive subscribe button */
+.newsletter-section .btn.btn-primary {
+	background-color: var(--intel-blue);
+	border-color: var(--intel-blue);
+	color: #f2fbff;
+	font-weight: 700;
+	letter-spacing: 0.3px;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.newsletter-section .btn.btn-primary:hover {
+	background-color: #173a5d;
+	border-color: #173a5d;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 16px rgba(31, 77, 122, 0.25);
+	background-image:
+		linear-gradient(90deg, rgba(155, 215, 255, 0.25) 1px, transparent 1px),
+		linear-gradient(180deg, rgba(155, 215, 255, 0.25) 1px, transparent 1px);
+	background-size: 12px 12px;
+}
+
+.newsletter-section .btn.btn-primary:active {
+	transform: translateY(0);
+	box-shadow: 0 4px 8px rgba(31, 77, 122, 0.2);
+}
+
+/* Footer matches the header background color */
+.site-footer {
+	background: var(--intel-blue);
+	color: #e9f6ff;
+	text-align: center;
+	padding: 16px 20px;
+}
+
+.site-footer p {
+	margin: 0;
+}
+
 /* Responsive adjustments */
 @media (max-width: 700px) {
 	header h1 {
 		font-size: 2rem;
 	}
 
-	section {
+	body > section {
 		flex-direction: column;
 		overflow-x: visible;
 	}
 
-	section div {
+	body > section div {
 		flex: 0 0 100%;
 	}
 }

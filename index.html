@@ -4,6 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intel: Sustainability Through the Ages</title>
+  <!-- Bootstrap LTR and RTL stylesheets for auto direction -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    integrity="sha384-3x09bY6O6eJrN9GfQO1j9OyxWQq9qv8y3j6SgXx7a9Y8gXG4Ff3d9Hn8k6W2eZlB"
+    crossorigin="anonymous"
+    id="bootstrap-ltr"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    integrity="sha384-WjL9t0eBvIdqPFRub0gB61v+hySuWgZmQ8jmtj5xM3Vb01R6GfYpG6bM1m0v8B1F"
+    crossorigin="anonymous"
+    id="bootstrap-rtl"
+    disabled
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -16,6 +32,11 @@
 
   <!-- Header / Hero Section -->
   <header>
+    <!-- Header navigation links -->
+    <nav class="header-nav" aria-label="Section links">
+      <a href="#focus">Focus</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
     <div>
       <!-- Main Heading -->
       <h1>
@@ -170,5 +191,194 @@
     </div>
   </section>
   <p>Scroll to view timeline | Hover over cards to learn more!</p>
+
+  <!-- Side-by-side layout for the columns and newsletter -->
+  <div class="container my-5">
+    <div class="row g-4">
+      <!-- New Bootstrap three-column section (RTL-friendly) -->
+      <section class="col-12 col-lg-6 info-columns" id="focus">
+        <div class="info-columns-inner">
+          <!-- Bootstrap row holds the title and the columns -->
+          <div class="row g-4">
+            <!-- Full-width title inside the grid -->
+            <div class="col-12">
+              <div class="section-header">
+                <h2 class="h4">Our Sustainability Focus</h2>
+                <p>Three pillars that guide how we build a better future.</p>
+              </div>
+            </div>
+
+            <!-- Each column: full width on small screens, 1/3 on medium+ -->
+            <div class="col-12 col-md-4">
+              <div class="info-card">
+                <h3 class="h5">People</h3>
+                <p>
+                  We invest in education, inclusion, and safe workplaces so our teams
+                  can grow and innovate responsibly.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="info-card">
+                <h3 class="h5">Planet</h3>
+                <p>
+                  Our sustainability goals focus on clean energy, water stewardship,
+                  and reducing emissions across operations.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="info-card">
+                <h3 class="h5">Progress</h3>
+                <p>
+                  We collaborate with partners to build more efficient technology that
+                  supports long-term environmental progress.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter subscription form (Bootstrap, RTL-ready) -->
+      <section class="col-12 col-lg-6 newsletter-section" id="subscribe">
+        <!-- Bootstrap row holds the message and the form -->
+        <div class="row g-4 align-items-center">
+          <!-- Message column aligned to the right -->
+          <div class="col-12 col-lg-4">
+            <div class="section-header text-end">
+              <h2 class="h4">Subscribe to Intel Sustainability Updates</h2>
+              <p>Get the latest news on clean energy, innovation, and sustainability.</p>
+            </div>
+          </div>
+
+          <!-- Form column -->
+          <div class="col-12 col-lg-8">
+            <!-- Bootstrap form layout with responsive columns -->
+            <form class="row g-2" action="#" method="post">
+              <!-- First name input -->
+              <div class="col-12 col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="newsletter-first-name"
+                  name="first-name"
+                  placeholder="First name"
+                  required
+                />
+              </div>
+
+              <!-- Middle initial input (optional) -->
+              <div class="col-12 col-md-2">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="newsletter-middle-initial"
+                  name="middle-initial"
+                  placeholder="Middle initial (optional)"
+                  maxlength="1"
+                />
+              </div>
+
+              <!-- Last name input -->
+              <div class="col-12 col-md-4">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="newsletter-last-name"
+                  name="last-name"
+                  placeholder="Last name"
+                  required
+                />
+              </div>
+
+              <!-- Email input: full width on small screens -->
+              <div class="col-12">
+                <input
+                  type="email"
+                  class="form-control"
+                  id="newsletter-email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+
+              <!-- Subscribe button: full width on small screens -->
+              <div class="col-12 col-md-4 d-grid">
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Footer with the same background as the header -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Intel. All rights reserved.</p>
+    <nav aria-label="Footer links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    // Auto-detect language and set RTL/LTR direction for the whole page
+    (function () {
+      var rtlLangs = ["ar", "he", "fa", "ur"];
+      var lang = (document.documentElement.lang || navigator.language || "en").toLowerCase();
+      var isRtl = rtlLangs.some(function (code) {
+        return lang.indexOf(code) === 0;
+      });
+
+      document.documentElement.setAttribute("dir", isRtl ? "rtl" : "ltr");
+
+      // Toggle Bootstrap LTR/RTL stylesheets
+      var ltrLink = document.getElementById("bootstrap-ltr");
+      var rtlLink = document.getElementById("bootstrap-rtl");
+
+      if (ltrLink && rtlLink) {
+        ltrLink.disabled = isRtl;
+        rtlLink.disabled = !isRtl;
+      }
+    })();
+
+    // Focus the first name input after scrolling stops and it is in view
+    (function () {
+      var firstNameInput = document.getElementById("newsletter-first-name");
+      var hasFocused = false;
+      var scrollTimer = null;
+
+      function isInView(el) {
+        var rect = el.getBoundingClientRect();
+        return rect.top >= 0 && rect.top <= window.innerHeight;
+      }
+
+      function handleScroll() {
+        if (!firstNameInput || hasFocused) {
+          return;
+        }
+
+        if (scrollTimer) {
+          window.clearTimeout(scrollTimer);
+        }
+
+        scrollTimer = window.setTimeout(function () {
+          if (isInView(firstNameInput)) {
+            firstNameInput.focus();
+            hasFocused = true;
+            window.removeEventListener("scroll", handleScroll);
+          }
+        }, 150);
+      }
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+    })();
+  </script>
 </body>
 </html>
